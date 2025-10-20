@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<body>
+<aside class="sidebar" th:fragment="sidebar">
+    <div class="sidebar-header">
+        <img th:src="@{/images/logo-facilite-dark-no-accents.png}" alt="Logo Facilite" class="sidebar-logo">
+    </div>
+    <ul class="nav-list">
+        <li class="nav-header">NAVEGAÇÃO</li>
+        <li><a th:href="@{/home}" class="nav-link" th:classappend="${activePage == 'inicio'} ? 'active' : ''"><i class="fa-solid fa-house nav-icon"></i> Início</a></li>
+        <li><a href="#" class="nav-link"><i class="fa-solid fa-file-invoice nav-icon"></i> Propostas</a></li>
+        <li class="nav-header">SISTEMA</li>
+        <li><a th:href="@{/simulador}" class="nav-link" th:classappend="${activePage == 'simulador'} ? 'active' : ''"><i class="fa-solid fa-calculator nav-icon"></i> Simulador</a></li>
+        <li><a href="#" class="nav-link"><i class="fa-solid fa-chart-line nav-icon"></i> Relatórios</a></li>
+        <li><a href="#" class="nav-link"><i class="fa-solid fa-magnifying-glass nav-icon"></i> Consultas</a></li>
+    </ul>
+</aside>
+</body>
+</html>

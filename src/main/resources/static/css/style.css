@@ -1,0 +1,39 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; }
+:root {
+    --primary-color: #008000;
+    --background-color: #f4f7fa;
+    --text-color: #2a3342;
+    --text-color-light: #5a6474;
+    --sidebar-bg: #212529;
+    --sidebar-text-color: #adb5bd;
+    --header-bg: #ffffff;
+    --border-color: #e9ecef;
+    --card-bg: #ffffff;
+}
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-size: 16px;
+}
+.app-container { display: flex; min-height: 100vh; }
+.main-content { flex-grow: 1; display: flex; flex-direction: column; }
+.content-wrapper { padding: 2rem; }
+.sidebar { width: 260px; flex-shrink: 0; background-color: var(--sidebar-bg); color: var(--sidebar-text-color); }
+.sidebar-header { padding: 1.5rem; text-align: center; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.sidebar-logo { max-width: 130px; }
+.nav-list { list-style: none; padding: 0; margin: 1rem 0; }
+.nav-header { padding: 0.5rem 1.5rem; font-size: 0.75rem; font-weight: 600; color: #6c757d; text-transform: uppercase; }
+.nav-link { display: flex; align-items: center; padding: 0.8rem 1.5rem; margin: 0.2rem 0.8rem; color: var(--sidebar-text-color); text-decoration: none; border-radius: 6px; }
+.nav-link:hover { background-color: rgba(255, 255, 255, 0.05); color: #fff; }
+.nav-link.active { background-color: var(--primary-color); color: #fff; font-weight: 500; }
+.nav-icon { width: 20px; margin-right: 1rem; }
+.header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; background-color: var(--header-bg); border-bottom: 1px solid var(--border-color); height: 70px; }
+.page-title { margin: 0; font-size: 1.5rem; font-weight: 600; }
+.header-right { display: flex; align-items: center; gap: 1rem; }
+.user-info { text-align: right; }
+.user-name { display: block; font-weight: 600; }
+.user-company { display: block; font-size: 0.8rem; color: var(--text-color-light); }
+.logout-button { background: none; border: none; cursor: pointer; font-size: 1.2rem; color: var(--text-color-light); }
+.content-card { background-color: var(--card-bg); padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }

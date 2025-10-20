@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header class="header" th:fragment="header">
+    <div class="header-left">
+        <h1 class="page-title">Dashboard</h1>
+    </div>
+    <div class="header-right">
+        <div class="user-profile">
+            <div class="user-info">
+                <span class="user-name" th:text="${nomeUsuario}">Usuário</span>
+                <span class="user-company">Facilite</span>
+            </div>
+            <form th:action="@{/logout}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                <button type="submit" class="logout-button" title="Sair">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+</header>
+</body>
+</html>
