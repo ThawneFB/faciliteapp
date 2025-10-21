@@ -1,11 +1,20 @@
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <body>
+
 <header class="header" th:fragment="header">
     <div class="header-left">
-        <h1 class="page-title">Dashboard</h1>
+        <h1 class="page-title" th:text="${pageTitle} ?: 'Dashboard'">Início</h1>
     </div>
     <div class="header-right">
+        <div class="header-icons">
+            <button id="theme-toggle-button" class="header-icon-btn" title="Alternar tema">
+                <i id="theme-icon" class="fa-solid fa-sun"></i>
+            </button>
+            <a href="#" class="header-icon" title="Configurações"><i class="fa-solid fa-cog"></i></a>
+            <a href="#" class="header-icon" title="Notificações"><i class="fa-solid fa-bell"></i></a>
+        </div>
+        <div class="user-profile-divider"></div>
         <div class="user-profile">
             <div class="user-info">
                 <span class="user-name" th:text="${nomeUsuario}">Usuário</span>
@@ -20,5 +29,6 @@
         </div>
     </div>
 </header>
+
 </body>
 </html>

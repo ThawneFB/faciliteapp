@@ -1,39 +1,78 @@
+/* ==========================================================================
+   1. CONFIGURAÇÕES GLOBAIS E DEFINIÇÃO DOS TEMAS
+   ========================================================================== */
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; width: 100%; height: 100%; }
+
+/* --- TEMA CLARO (BRANCO E VERDE) - PADRÃO --- */
 :root {
     --primary-color: #008000;
+    --primary-color-dark: #006400;
     --background-color: #f4f7fa;
     --text-color: #2a3342;
     --text-color-light: #5a6474;
-    --sidebar-bg: #212529;
-    --sidebar-text-color: #adb5bd;
+    --sidebar-bg: #ffffff;
+    --sidebar-text-color: #5a6474;
+    --sidebar-link-hover-bg: #e8f5e9;
+    --sidebar-link-active-color: #ffffff;
     --header-bg: #ffffff;
     --border-color: #e9ecef;
     --card-bg: #ffffff;
+    --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    --logo-invert: 0;
 }
+
+/* --- TEMA ESCURO - ATIVADO PELA CLASSE .dark-theme --- */
+body.dark-theme {
+    --primary-color: #00A86B;
+    --primary-color-dark: #008f5a;
+    --background-color: #1c252f;
+    --text-color: #e1e1e1;
+    --text-color-light: #adb5bd;
+    --sidebar-bg: #212529;
+    --sidebar-text-color: #adb5bd;
+    --header-bg: #212529;
+    --border-color: #38414a;
+    --card-bg: #2c333b;
+    --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    --logo-invert: 1;
+}
+
 body {
     font-family: 'Poppins', sans-serif;
     background-color: var(--background-color);
     color: var(--text-color);
     font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.3s, color 0.3s;
 }
+
+/* ==========================================================================
+   2. ESTILOS DO LAYOUT PRINCIPAL (PÓS-LOGIN / DASHBOARD)
+   ========================================================================== */
 .app-container { display: flex; min-height: 100vh; }
-.main-content { flex-grow: 1; display: flex; flex-direction: column; }
-.content-wrapper { padding: 2rem; }
-.sidebar { width: 260px; flex-shrink: 0; background-color: var(--sidebar-bg); color: var(--sidebar-text-color); }
-.sidebar-header { padding: 1.5rem; text-align: center; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
-.sidebar-logo { max-width: 130px; }
+.main-content { flex-grow: 1; display: flex; flex-direction: column; background-color: var(--background-color); }
+.content-wrapper { padding: 2rem; flex-grow: 1; }
+.sidebar { width: 260px; flex-shrink: 0; background-color: var(--sidebar-bg); color: var(--sidebar-text-color); display: flex; flex-direction: column; border-right: 1px solid var(--border-color); transition: background-color 0.3s; }
+.sidebar-header { padding: 1.5rem; text-align: center; border-bottom: 1px solid var(--border-color); }
+.sidebar-logo { filter: brightness(0) invert(var(--logo-invert, 0)); max-width: 130px; }
 .nav-list { list-style: none; padding: 0; margin: 1rem 0; }
-.nav-header { padding: 0.5rem 1.5rem; font-size: 0.75rem; font-weight: 600; color: #6c757d; text-transform: uppercase; }
-.nav-link { display: flex; align-items: center; padding: 0.8rem 1.5rem; margin: 0.2rem 0.8rem; color: var(--sidebar-text-color); text-decoration: none; border-radius: 6px; }
-.nav-link:hover { background-color: rgba(255, 255, 255, 0.05); color: #fff; }
-.nav-link.active { background-color: var(--primary-color); color: #fff; font-weight: 500; }
-.nav-icon { width: 20px; margin-right: 1rem; }
-.header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; background-color: var(--header-bg); border-bottom: 1px solid var(--border-color); height: 70px; }
-.page-title { margin: 0; font-size: 1.5rem; font-weight: 600; }
-.header-right { display: flex; align-items: center; gap: 1rem; }
+.nav-header { padding: 0.5rem 1.5rem; font-size: 0.75rem; font-weight: 600; color: var(--text-color-light); text-transform: uppercase; letter-spacing: 0.5px; }
+.nav-link { display: flex; align-items: center; padding: 0.8rem 1.5rem; margin: 0.2rem 0.8rem; color: var(--sidebar-text-color); text-decoration: none; border-radius: 6px; transition: background-color 0.2s, color 0.2s; }
+.nav-link:hover { background-color: var(--sidebar-link-hover-bg); color: var(--primary-color); }
+.nav-link.active { background-color: var(--primary-color); color: var(--sidebar-link-active-color); font-weight: 500; }
+.nav-icon { width: 20px; margin-right: 1rem; text-align: center; }
+.header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; background-color: var(--header-bg); border-bottom: 1px solid var(--border-color); height: 70px; flex-shrink: 0; transition: background-color 0.3s; }
+.page-title { margin: 0; font-size: 1.5rem; font-weight: 600; color: var(--text-color); }
+.header-right { display: flex; align-items: center; gap: 1.5rem; }
+.header-icons { display: flex; gap: 1.2rem; }
+.header-icon { color: var(--text-color-light); font-size: 1.25rem; text-decoration: none; position: relative; }
+.header-icon-btn { background: none; border: none; cursor: pointer; color: var(--text-color-light); font-size: 1.25rem; padding: 0; }
+.user-profile-divider { height: 30px; width: 1px; background-color: var(--border-color); }
+.user-profile { display: flex; align-items: center; gap: 1rem; }
 .user-info { text-align: right; }
-.user-name { display: block; font-weight: 600; }
-.user-company { display: block; font-size: 0.8rem; color: var(--text-color-light); }
-.logout-button { background: none; border: none; cursor: pointer; font-size: 1.2rem; color: var(--text-color-light); }
-.content-card { background-color: var(--card-bg); padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+.user-name { display: block; font-weight: 600; font-size: 0.9rem; color: var(--text-color); }
+.user-company { display: block; font-size: 0.75rem; color: var(--text-color-light); }
+.logout-button { background: none; border: none; cursor: pointer; font-size: 1.25rem; color: var(--text-color-light); padding: 0.5rem; line-height: 1; }
+.content-card { background-color: var(--card-bg); padding: 2rem; border-radius: 12px; box-shadow: var(--card-shadow); border: 1px solid var(--border-color); }
